@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PMF</title>
+  <meta name="description" content="Personal, Mystical, and Fulness. Send flow through the figure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="9" r="4.2" fill="none" stroke="#8d342c" stroke-width="1.6"/>
+        <path d="M16 13.5 V24" fill="none" stroke="#1f4e79" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M7 26.5 Q16 21.5 25 26.5" fill="none" stroke="#1f4e79" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <strong>PMF</strong>
+        <span>Personal · Mystical · Fulness</span>
+      </div>
+    </div>
+    <p class="top-note" id="fulness-value">Fulness 0</p>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div class="figure-col">
+        <div class="pills" id="zonebar" role="group" aria-label="Show a part of the figure">
+          <button type="button" data-zone-btn="all" aria-pressed="true">Whole</button>
+          <button type="button" data-zone-btn="personal" aria-pressed="false">Personal</button>
+          <button type="button" data-zone-btn="mystical" aria-pressed="false">Mystical</button>
+          <button type="button" data-zone-btn="fulness" aria-pressed="false">Fulness</button>
+        </div>
+        <div class="figure-wrap">
+          <svg id="figure" viewBox="40 40 740 860" role="img" aria-labelledby="figure-title figure-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="figure-title">Personal, Mystical, and Fulness</title>
+            <desc id="figure-desc">Head with hears, heart, body output, fulness, and colon. Inputs arrive from the right. Outputs leave to the left and downward.</desc>
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#1f4e79"/>
+              </marker>
+            </defs>
+
+            <ellipse class="wash" data-zone="personal" cx="370" cy="190" rx="150" ry="120" fill="#f6d2cb" opacity="0.5"/>
+            <ellipse class="wash" data-zone="mystical" cx="430" cy="430" rx="200" ry="145" fill="#f3e2d2" opacity="0.72"/>
+            <ellipse class="wash" data-zone="fulness" cx="390" cy="655" rx="230" ry="95" fill="#d5e4f3" opacity="0.7"/>
+
+            <g data-zone="fulness">
+              <path class="wave" d="M250 620 Q310 596 370 620 T490 620"/>
+              <path class="wave" d="M250 658 Q310 634 370 658 T490 658"/>
+              <path class="wave" d="M250 696 Q310 672 370 696 T490 696"/>
+            </g>
+
+            <g data-zone="mystical">
+              <path class="ink" d="M352 748 C352 736 392 736 392 752 C392 768 360 770 360 788 C360 806 388 808 388 824"/>
+              <path class="pending" d="M356 828 L332 878"/>
+              <path class="pending" d="M384 828 L414 878"/>
+              <text class="pen small" x="408" y="790">COLON</text>
+            </g>
+
+            <g data-zone="personal">
+              <path id="p-in-hears" class="route" d="M656 118 C570 108, 500 140, 448 176"/>
+            </g>
+            <g data-zone="mystical">
+              <path id="p-in-heart" class="route" d="M656 250 C620 250, 560 360, 486 374"/>
+            </g>
+            <g data-zone="fulness">
+              <path id="p-in-body" class="route" d="M656 430 C590 470, 480 510, 370 530"/>
+            </g>
+            <g data-zone="personal mystical">
+              <path id="p-arc-hh" class="route indirect" d="M448 176 C470 250, 460 330, 486 374"/>
+            </g>
+            <g data-zone="mystical fulness">
+              <path id="p-arc-hb" class="route indirect" d="M486 374 C450 450, 410 500, 370 530"/>
+            </g>
+
+            <path class="ink" data-zone="personal" d="M300 268 C340 292, 430 286, 478 258"/>
+            <path class="ink" data-zone="personal" d="M348 258 L340 286"/>
+            <path class="ink" data-zone="personal" d="M392 258 L402 286"/>
+
+            <g data-zone="personal">
+              <circle class="ink solid" cx="370" cy="190" r="74"/>
+              <circle cx="346" cy="186" r="2.5" fill="#241c17"/>
+              <circle cx="394" cy="186" r="2.5" fill="#241c17"/>
+              <path class="ink" d="M348 214 Q370 228 392 214"/>
+              <path class="ink" d="M438 162 C464 156, 476 180, 466 202 C456 218, 438 208, 442 188"/>
+              <path class="ink" d="M446 176 C456 178, 458 192, 450 198"/>
+            </g>
+
+            <g data-zone="mystical">
+              <path class="ink solid" transform="translate(462 354)" d="M24 44 C24 44 2 30 2 16 C2 8 9 2 16 2 C21 2 24 6 24 6 C24 6 27 2 32 2 C39 2 46 8 46 16 C46 30 24 44 24 44 Z"/>
+            </g>
+
+            <path id="spine" class="spine" data-zone="fulness" d="M370 116 L370 548" marker-end="url(#ah)"/>
+            <path id="arrow-hears" class="arrow" data-zone="personal" d="M292 176 L120 176" marker-end="url(#ah)"/>
+            <path id="arrow-heart" class="arrow" data-zone="mystical" d="M456 374 L120 374" marker-end="url(#ah)"/>
+
+            <circle class="dot" data-zone="personal" cx="448" cy="176" r="4.5"/>
+            <circle class="dot" data-zone="mystical" cx="486" cy="374" r="4.5"/>
+            <circle class="dot" data-zone="fulness" cx="370" cy="530" r="4.5"/>
+
+            <text class="pen" data-zone="personal" x="370" y="72" text-anchor="middle">PERSONAL</text>
+            <text class="pen" data-zone="mystical" x="200" y="468">MYSTICAL</text>
+            <text class="pen" data-zone="fulness" x="78" y="648">FULNESS</text>
+            <text class="pen small" x="668" y="100">INPUTS</text>
+            <text class="pen small" data-zone="personal" x="668" y="126">HEARS</text>
+            <text class="pen small" data-zone="mystical" x="668" y="246">HEART</text>
+            <text class="pen small" data-zone="fulness" x="668" y="418">BODY</text>
+            <text class="pen small" x="56" y="148">OUTPUTS</text>
+            <text class="pen small" data-zone="personal" x="56" y="180">HEARS</text>
+            <text class="pen small" data-zone="mystical" x="56" y="378">HEART</text>
+            <text class="pen small" data-zone="fulness" x="392" y="572">BODY</text>
+
+            <circle class="ring" data-ring="hears" cx="370" cy="190" r="86"/>
+            <circle class="ring" data-ring="heart" cx="486" cy="374" r="42"/>
+            <circle class="ring" data-ring="body" cx="370" cy="648" r="86"/>
+            <circle class="ring" data-ring="colon" cx="372" cy="786" r="46"/>
+
+            <circle class="hit" data-member="hears" cx="370" cy="190" r="90" fill="transparent"/>
+            <circle class="hit" data-member="heart" cx="486" cy="374" r="44" fill="transparent"/>
+            <rect class="hit" data-member="body" x="250" y="500" width="220" height="210" fill="transparent"/>
+            <circle class="hit" data-member="colon" cx="372" cy="790" r="48" fill="transparent"/>
+            <g id="token" class="token">
+              <rect id="token-bg" x="-46" y="-32" width="92" height="20" rx="10"/>
+              <text id="token-text" y="-18" text-anchor="middle"></text>
+            </g>
+            <circle id="bead" r="7" cx="448" cy="176"/>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="lab">
+        <div class="pills" id="members" role="tablist" aria-label="Members">
+          <button type="button" role="tab" data-pick="hears" aria-selected="true">Hears</button>
+          <button type="button" role="tab" data-pick="heart" aria-selected="false">Heart</button>
+          <button type="button" role="tab" data-pick="body" aria-selected="false">Body</button>
+          <button type="button" role="tab" data-pick="colon" aria-selected="false">Colon</button>
+        </div>
+
+        <form id="composer">
+          <label class="field">
+            <span>Information</span>
+            <textarea id="payload" maxlength="120" rows="2" placeholder="Type one message, or several on their own lines"></textarea>
+          </label>
+          <fieldset>
+            <legend>How it moves</legend>
+            <div class="mode">
+              <label><input type="radio" name="mode" value="direct" checked> Direct</label>
+              <label><input type="radio" name="mode" value="indirect"> Indirect</label>
+            </div>
+          </fieldset>
+          <label class="field" id="direct-field">
+            <span>Enters at</span>
+            <select id="root">
+              <option value="hears">Hears</option>
+              <option value="heart">Heart</option>
+              <option value="body">Body</option>
+            </select>
+          </label>
+          <label class="field" id="indirect-field" hidden>
+            <span>Passed along</span>
+            <select id="indirect-route">
+              <option value="hears-heart">Hears → Heart</option>
+              <option value="hears-body">Hears → Heart → Body</option>
+              <option value="heart-body">Heart → Body</option>
+            </select>
+          </label>
+          <p id="route-reading"></p>
+          <div class="actions">
+            <button class="send" id="send" type="submit">Send</button>
+            <button class="ghost" id="add" type="button">Add to list</button>
+          </div>
+          <div class="actions secondary">
+            <button class="ghost" id="sample" type="button">Same words, four routes</button>
+            <button class="ghost" id="clear" type="button">Clear results</button>
+          </div>
+        </form>
+        <ol class="queue" id="queue"></ol>
+
+        <div class="fulness-panel">
+          <div class="fulness-top">
+            <h2>Fulness</h2>
+            <span id="fulness-side">0</span>
+          </div>
+          <div class="meter" id="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Fulness">
+            <span id="meter-fill"></span>
+          </div>
+          <p id="fulness-note"></p>
+        </div>
+
+        <div id="inspector"></div>
+      </aside>
+    </section>
+
+    <section class="outputs" id="outputs" aria-label="Outputs">
+      <article class="chip" data-for="hears" tabindex="0">
+        <header><h3>Hears</h3><span class="kind" id="kind-hears">—</span></header>
+        <p id="slot-hears">No output yet.</p>
+      </article>
+      <article class="chip" data-for="heart" tabindex="0">
+        <header><h3>Heart</h3><span class="kind" id="kind-heart">—</span></header>
+        <p id="slot-heart">No output yet.</p>
+      </article>
+      <article class="chip" data-for="body" tabindex="0">
+        <header><h3>Body</h3><span class="kind" id="kind-body">—</span></header>
+        <p id="slot-body">No output yet.</p>
+      </article>
+    </section>
+
+    <ol class="results" id="results" aria-label="Outputs"></ol>
+  </main>
+  <script src="app.js?v=7"></script>
+</body>
+</html>
